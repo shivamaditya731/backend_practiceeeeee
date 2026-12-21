@@ -27,9 +27,9 @@ authRouter.delete('/task/:id', async(req,res)=>{
     })
 })
 authRouter.patch('/task/:id',async (req,res)=>{
-    const user=await taskModel.findByIdAndUpdate(req.params.id);
+    const task=await taskModel.findByIdAndUpdate(req.params.id,{title:req.body.title,description:req.body.description});
     res.status(200).json({
-        message:"updated successfully",user
+        message:"updated successfully",task
     })
 })
 module.exports=authRouter;
